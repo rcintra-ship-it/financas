@@ -94,7 +94,7 @@ button{cursor:pointer}
 .btn.ghost{background:var(--pri2);color:light-dark(var(--pri),#c6ccff)}
 .btn.red{background:light-dark(#fde8ea,#3a1519);color:var(--neg)}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:light-dark(rgb(255 255 255/.92),rgb(22 24 38/.92));backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-.bnav div{display:grid;grid-template-columns:1fr 1fr 76px 1fr;width:100%;max-width:520px;align-items:center}
+.bnav div{display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;width:100%;max-width:520px;align-items:center}
 .bnav button{border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;min-height:52px;justify-content:center}
 .bnav button svg{width:22px;height:22px}
 .bnav button[aria-current=true]{color:light-dark(var(--pri),#8f99ff)}
@@ -135,6 +135,22 @@ textarea.in{padding:12px 14px;min-height:90px}
 .cfg:last-child{border-bottom:0}
 .cfg .in{min-height:44px;padding:0 10px}
 .cfg label{font-size:11px;color:var(--mute);font-weight:600;display:block;margin-bottom:4px}
+.simv{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.verd{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px 16px;margin-top:14px}
+.verd .ic{width:36px;height:36px}
+.verd b{display:block;margin-bottom:2px}.verd p{margin:0;font-size:13px}
+.ok{background:light-dark(#e6f7ef,#0f2a1f);color:light-dark(#0b5e3a,#7ee2b2)}.warn{background:light-dark(#fff4e0,#33260c);color:light-dark(#8a5300,#f5c46b)}.bad{background:light-dark(#fde8ea,#3a1519);color:light-dark(#a3142a,#ff9aa2)}
+.srow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:58px;border-bottom:1px solid var(--line);padding:6px 0}
+.srow:last-child{border-bottom:0}
+.srow small{display:block;font-size:12px;color:var(--mute)}
+.srow .fb{height:6px;border-radius:3px;background:var(--line);position:relative;margin-top:5px;overflow:hidden}
+.srow .fb i{position:absolute;top:0;height:100%}
+.arrow{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.arrow b{display:block;font:800 15px Manrope,sans-serif}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:22px}
+.stepper output{flex:1;text-align:center;font:800 22px Manrope,sans-serif}
+.lg2{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:4px 0 8px}.lg2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .head{padding:calc(16px + env(safe-area-inset-top)) 2px 0}.head h1{margin:0;font:800 26px Manrope,sans-serif}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;background:#12131a;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;max-width:92vw;box-shadow:0 10px 30px rgb(0 0 0/.3)}
 .toast button{border:0;background:rgb(255 255 255/.12);color:#fff;font-weight:700;min-height:36px;border-radius:10px;padding:0 12px}
@@ -145,6 +161,7 @@ textarea.in{padding:12px 14px;min-height:90px}
 <button data-tab="mes" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mês</button>
 <button data-tab="ano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Ano</button>
 <button class="plus" id="fab" aria-label="Lançar gasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button data-tab="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>Simular</button>
 <button data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
 </div></nav>
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
@@ -214,8 +231,8 @@ function calc(k){
   const avista=sum(doMes.filter(c=>!isCard(c.forma)).map(c=>c.valor));
   const porCat={};for(const c of doMes)porCat[c.cat||'Outros']=(porCat[c.cat||'Outros']||0)+c.valor;
   let fixas=0,cart=0,aPagar=0;
-  const contas=con.map((c,idx)=>{let amt,prev;if(c.cartao){amt=c.valor!=null?c.valor:(parc[c.cartao]||0);prev=c.valor==null}else{amt=c.valor!=null?c.valor:(c.planejado||0);prev=c.valor==null&&!!c.planejado}
-    if(c.cartao)cart+=amt;else fixas+=amt;if(!c.pago)aPagar+=amt;return{...c,idx,amt,prev}});
+  const contas=con.map((c,idx)=>{let amt,prev,aberta=false;if(c.cartao){aberta=!c.pago&&k>KH&&c.valor!=null;amt=c.valor==null?(parc[c.cartao]||0):aberta?c.valor+(parc[c.cartao]||0):c.valor;prev=c.valor==null}else{amt=c.valor!=null?c.valor:(c.planejado||0);prev=c.valor==null&&!!c.planejado}
+    if(c.cartao)cart+=amt;else fixas+=amt;if(!c.pago)aPagar+=amt;return{...c,idx,amt,prev,aberta}});
   for(const nome of Object.keys(parc))if(!con.some(c=>c.cartao===nome)){contas.push({nome:'Cartão '+nome,cartao:nome,planejado:null,valor:null,pago:false,idx:-1,amt:parc[nome],prev:true});cart+=parc[nome];aPagar+=parc[nome]}
   const S=fixas+cart+avista;
   return{m,E,R,S,fixas,cart,avista,aPagar,sobra:E-S-R,contas,parc,parcList,doMes,porCat,ent,res};
@@ -263,7 +280,7 @@ function vMes(){
       <div class="top"><span>${esc(n)}</span><span class="tag">${c.pago?'paga':c.prev&&!det?'sem fatura':'a pagar'}</span></div>
       <div class="val">${brl(c.amt)}</div>
       ${lim?`<div class="bar"><i style="width:${pct}%"></i></div><div class="sub">${over?`${brl(c.amt-lim)} acima do planejado`:`${brl(lim-c.amt)} livres de ${brl0(lim)}`}</div>`:'<div class="sub">sem valor planejado</div>'}
-      <div class="foot">${c.valor==null?(det?'estimada pelas compras lançadas':'toque para digitar a fatura'):(sem>0.005?`${brl(sem)} sem detalhe`:det?'tudo detalhado ✓':'')}${prox[n]?` · próxima: ${brl0(prox[n])}`:''}</div></button>`;
+      <div class="foot">${c.aberta?`${brl0(c.valor)} já previstos${det?` + ${brl0(det)} novos`:''}`:c.valor==null?(det?'estimada pelas compras lançadas':'toque para digitar a fatura'):(sem>0.005?`${brl(sem)} sem detalhe`:det?'tudo detalhado ✓':'')}${prox[n]?` · próxima: ${brl0(prox[n])}`:''}</div></button>`;
   }
   h+=`</div><div class="dots">${nomes.map(()=>'<i></i>').join('')}</div>`;
   // contas
@@ -320,6 +337,75 @@ function drawChart(){
   s.innerHTML=o;
 }
 
+/* ---------- tela: simulador ---------- */
+let sim={valor:null,n:10,forma:null,data:HOJE,desc:'',cat:null};
+function vSim(){
+  const cards=cfg.cartoes.map(c=>c.nome);if(!cards.includes(sim.forma))sim.forma=cards[0];if(!cfg.categorias.includes(sim.cat))sim.cat=cfg.categorias[cfg.categorias.length-1];
+  return `<div class="head"><h1>Simular compra</h1><p style="margin:4px 0 0;color:var(--mute)">Veja como uma compra parcelada mexe nas faturas e na sobra dos próximos meses, antes de comprar.</p></div>
+  <div class="box" style="padding:14px 16px;margin-top:16px">
+  <label class="f" style="margin-top:0">Valor total da compra</label><div class="money"><span>R$</span><input id="sv" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${esc(fmtIn(sim.valor))}" aria-label="Valor total"></div>
+  <label class="f">Parcelas</label><div class="stepper"><button data-s="-1" aria-label="Menos parcelas">−</button><output id="sn">${sim.n}×</output><button data-s="1" aria-label="Mais parcelas">+</button></div>
+  <div class="chips" style="margin-top:10px" id="snq">${[1,3,6,10,12,18].map(n=>`<button data-v="${n}" aria-pressed="${n===sim.n}">${n===1?'à vista':n+'×'}</button>`).join('')}</div>
+  <label class="f">No cartão</label><div class="chips" id="sf">${cards.map(f=>`<button data-v="${esc(f)}" aria-pressed="${f===sim.forma}"><i style="width:12px;height:12px;border-radius:3px;background:${cardTema(f)[0]}"></i>${esc(f)}</button>`).join('')}</div>
+  <label class="f" for="sd">Data da compra</label><input class="in" id="sd" type="date" value="${esc(sim.data)}">
+  </div>
+  <div id="simres"></div>`;
+}
+function simular(){
+  const box=$('#simres');if(!box)return;
+  const v=sim.valor,n=sim.n;
+  if(!v||v<=0){box.innerHTML=`<div class="empty">Digite o valor da compra para ver o efeito nos próximos meses.</div>`;return}
+  const fake={id:'__sim',valor:v,forma:sim.forma,data:sim.data||HOJE,parcelas:n,cat:'Outros'};
+  const k1=faturaKey(fake,1),kn=faturaKey(fake,n),ks=[];for(let k=k1;k<=kn&&ks.length<24;k=addM(k,1))ks.push(k);
+  const antes=ks.map(k=>calc(k));compras.push(fake);let depois;try{depois=ks.map(k=>calc(k))}finally{compras=compras.filter(c=>c.id!=='__sim')}
+  const lim=cfg.cartoes.find(c=>c.nome===sim.forma)?.limite||0,parc=v/n;
+  const rows=ks.map((k,i)=>{const a=antes[i],d=depois[i],tem=!!a.m,ca=a.contas.find(c=>c.cartao===sim.forma),cd=d.contas.find(c=>c.cartao===sim.forma),l=(cd&&cd.planejado)??lim;return{k,tem,sa:a.sobra,sd:d.sobra,fa:ca?ca.amt:0,fd:cd?cd.amt:parc,l}});
+  const comDados=rows.filter(r=>r.tem),viraNeg=comDados.filter(r=>r.sa>=0&&r.sd<0),jaNeg=comDados.filter(r=>r.sa<0),estoura=rows.filter(r=>r.l&&r.fd>r.l&&r.fa<=r.l),jaEst=rows.filter(r=>r.l&&r.fa>r.l);
+  const nm=r=>curto(r.k)+'/'+r.k.slice(2,4),lista=a=>a.map(nm).join(', ');
+  let cls,tit,txt;
+  if(viraNeg.length){cls='bad';tit=`Pesa demais: ${viraNeg.length} ${viraNeg.length===1?'mês fica':'meses ficam'} no vermelho`;txt=`Por causa da compra, a sobra fica negativa em ${lista(viraNeg)}.`}
+  else if(jaNeg.length){cls='warn';tit='Cuidado: alguns meses já estão no vermelho';txt=`${lista(jaNeg)} já ${jaNeg.length===1?'fecha negativo':'fecham negativos'}; a compra aumenta a falta em ${brl(parc)} em cada um.`}
+  else if(comDados.length){const min=comDados.reduce((m,r)=>r.sd<m.sd?r:m);cls='ok';tit='Cabe no orçamento';txt=`Nenhum mês fica no vermelho. A menor sobra fica em ${brl(min.sd)} (${nm(min)}).`}
+  else{cls='warn';tit='Sem dados desses meses';txt='Os meses das parcelas ainda não foram montados, então não dá para calcular a sobra. Monte os meses na aba Mês.'}
+  const cartTxt=estoura.length?`A fatura do ${esc(sim.forma)} passa do planejado em ${lista(estoura)}.`:jaEst.length?`A fatura do ${esc(sim.forma)} já passa do planejado em ${lista(jaEst)}.`:'';
+  const semDados=rows.filter(r=>!r.tem);
+  const mx=Math.max(1,...rows.map(r=>Math.max(r.fd,r.l||0)));
+  box.innerHTML=`<div class="box" style="padding:16px;margin-top:12px;background:var(--pri);color:#fff"><div style="font-size:14px;opacity:.85">Parcela</div><div class="simv"><span class="n" style="font-size:32px;font-weight:800">${n}× ${brl(parc)}</span></div>
+    <div style="font-size:13px;opacity:.85;margin-top:4px">${n===1?`na fatura de ${esc(nomeMes(k1).toLowerCase())}`:`de ${esc(nomeMes(k1).toLowerCase())} a ${esc(nomeMes(kn).toLowerCase())}`}</div></div>
+  <div class="verd ${cls}"><span class="ic" style="background:rgb(255 255 255/.35)">${cls==='ok'?IC.check:IC.alert}</span><div><b>${esc(tit)}</b><p>${esc(txt)}${cartTxt?' '+cartTxt:''}${semDados.length&&comDados.length?` ${lista(semDados)} ainda não ${semDados.length===1?'foi montado':'foram montados'}.`:''}</p></div></div>
+  <div class="sec"><h2>Sobra mês a mês</h2></div><div class="box" style="padding:12px 12px 4px"><div class="lg2"><span><i style="background:var(--line)"></i>sem a compra</span><span><i style="background:var(--pri)"></i>com a compra</span></div><div class="fig" style="height:180px"><svg id="simchart" aria-label="Sobra com e sem a compra"></svg></div></div>
+  <div class="sec"><h2>Detalhe</h2><small>fatura ${esc(sim.forma)}</small></div><div class="box">${rows.map(r=>`<div class="srow"><b>${esc(nm(r))}</b><div><span style="font-size:13px">Fatura <b class="n">${brl0(r.fd)}</b>${r.l?` <span style="color:var(--mute)">de ${brl0(r.l)}</span>`:''}</span><div class="fb"><i style="left:0;width:${(Math.min(r.fa,r.fd)/mx*100).toFixed(1)}%;background:var(--fix,#9aa0b0);opacity:.5"></i><i style="left:${(r.fa/mx*100).toFixed(1)}%;width:${((r.fd-r.fa)/mx*100).toFixed(1)}%;background:${r.l&&r.fd>r.l?'var(--neg)':'var(--pri)'}"></i>${r.l?`<i style="left:${Math.min(99.5,r.l/mx*100).toFixed(1)}%;width:2px;background:var(--ink)"></i>`:''}</div></div>
+    <div class="arrow">${r.tem?`sobra ${brl0(r.sa)} →<b style="color:${r.sd<0?'var(--neg)':'inherit'}">${brl0(r.sd)}</b>`:'mês não montado'}</div></div>`).join('')}</div>
+  <div class="sec"><h2>Gostou? Lançar a compra</h2></div><div class="box" style="padding:14px 16px">
+  <label class="f" for="sdesc" style="margin-top:0">O que é</label><input class="in" id="sdesc" placeholder="Ex.: notebook, geladeira" value="${esc(sim.desc)}">
+  <label class="f">Categoria</label><div class="chips" id="scat">${cfg.categorias.map(c=>`<button data-v="${esc(c)}" aria-pressed="${c===sim.cat}">${IC[catIc(c)]}${esc(c)}</button>`).join('')}</div>
+  <div class="acts"><button class="btn" id="sgo">Lançar ${n}× de ${esc(brl(parc))}</button></div></div>`;
+  simRows=rows;drawSim();const s=$('#simchart');if(s){ro.disconnect();ro.observe(s)}
+  $('#sdesc').oninput=e=>sim.desc=e.target.value;
+  $('#scat').onclick=e=>{const b=e.target.closest('button');if(!b)return;sim.cat=b.dataset.v;for(const x of $('#scat').children)x.setAttribute('aria-pressed',x===b)};
+  $('#sgo').onclick=()=>{const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),valor:v,forma:sim.forma,cat:sim.cat,desc:sim.desc.trim(),data:sim.data||HOJE,parcelas:n,criado:Date.now()};
+    saveCompra(c);sim={valor:null,n:10,forma:sim.forma,data:HOJE,desc:'',cat:null};$('#main').innerHTML='';render();scrollTo(0,0);toast(`Compra lançada: ${n}× de ${brl(parc)}`,()=>delCompra(c))};
+}
+let simRows=[];
+function drawSim(){
+  const s=$('#simchart');if(!s||!simRows.length)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const rs=simRows.filter(r=>r.tem);if(!rs.length){s.innerHTML='';return}
+  const top=8,bot=22,h=H-top-bot,vs=rs.flatMap(r=>[r.sa,r.sd]),pos=Math.max(0,...vs),ng=Math.max(0,...vs.map(v=>-v)),sc=h/(pos+ng||1),zero=top+pos*sc,bw=W/rs.length,bwi=Math.min(14,bw*.3);
+  let o=`<line x1="0" x2="${W}" y1="${zero}" y2="${zero}" stroke="var(--line)" stroke-width="1.5"/>`;
+  rs.forEach((r,i)=>{const cx=i*bw+bw/2;[[r.sa,'var(--line)',-1],[r.sd,r.sd<0?'var(--neg)':'var(--pri)',1]].forEach(([v,cor,side])=>{const bh=Math.max(Math.abs(v)*sc,2),y=v>=0?zero-bh:zero,x=side<0?cx-bwi-1:cx+1;o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bwi.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${cor}"/>`});
+    if(rs.length<=12||i%2===0)o+=`<text x="${cx.toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="11" font-family="Inter" fill="var(--mute)">${MC[Number(r.k.slice(5,7))-1]}</text>`});
+  s.innerHTML=o;
+}
+function bindSim(){
+  const up=()=>{$('#sn').textContent=sim.n+'×';for(const x of $('#snq').children)x.setAttribute('aria-pressed',Number(x.dataset.v)===sim.n);simular()};
+  let t=null;$('#sv').addEventListener('input',e=>{sim.valor=parseNum(e.target.value);clearTimeout(t);t=setTimeout(simular,250)});
+  document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{sim.n=Math.min(24,Math.max(1,sim.n+Number(b.dataset.s)));up()});
+  $('#snq').onclick=e=>{const b=e.target.closest('button');if(!b)return;sim.n=Number(b.dataset.v);up()};
+  $('#sf').onclick=e=>{const b=e.target.closest('button');if(!b)return;sim.forma=b.dataset.v;for(const x of $('#sf').children)x.setAttribute('aria-pressed',x===b);simular()};
+  $('#sd').addEventListener('change',e=>{sim.data=e.target.value||HOJE;simular()});
+  simular();
+}
+
 /* ---------- tela: ajustes ---------- */
 const cfgRow=(c,i)=>`<div class="cfg"><div><label>Cartão</label><input class="in cn" value="${esc(c.nome)}"></div><div><label>Planejado</label><input class="in cl" inputmode="decimal" value="${esc(fmtIn(c.limite))}"></div><div><label>Fecha dia</label><input class="in cf" inputmode="numeric" value="${esc(c.fecha??'')}"></div><button class="del" data-rm aria-label="Remover cartão">✕</button></div>`;
 function vAjustes(){
@@ -367,7 +453,8 @@ function editCard(nome){
   const c=i>=0?doc.contas[i]:{nome:'Cartão '+nome,cartao:nome,planejado:cfg.cartoes.find(x=>x.nome===nome)?.limite??null,valor:null,pago:false};
   const pl=d.parcList[nome]||[],det=d.parc[nome]||0;
   const lista=pl.length?`<label class="f">Compras nesta fatura (${brl(det)})</label><div class="box" style="background:var(--bg);padding:2px 14px">${pl.map(x=>`<div class="row" style="min-height:52px">${icBox(x.c.cat,catCor(x.c.cat))}<span class="t"><b>${esc(x.c.desc||x.c.cat)}</b><span>${esc(x.c.data.split('-').reverse().join('/'))}${x.n>1?` · parcela ${x.i}/${x.n}`:''}</span></span><span class="n">${brl(x.c.valor/x.n)}</span></div>`).join('')}</div>`:'';
-  form(nome,`Fatura que vence em ${esc(nomeMes(cur).toLowerCase())}`,[{k:'valor',l:'Valor da fatura (R$)',t:'n',v:c.valor,p:det?'vazio = soma das compras ('+fmtIn(det)+')':'digite quando a fatura fechar'},{k:'planejado',l:'Planejado para este mês (R$)',t:'n',v:c.planejado},{k:'pago',l:'Fatura paga',t:'chk',v:c.pago}],v=>{
+  const aberta=!c.pago&&cur>KH;
+  form(nome,`Fatura que vence em ${esc(nomeMes(cur).toLowerCase())}`,[{k:'valor',l:aberta?'Parcelas já previstas (R$) — compras novas somam por cima':'Valor da fatura (R$)',t:'n',v:c.valor,p:det?'vazio = soma das compras ('+fmtIn(det)+')':'digite quando a fatura fechar'},{k:'planejado',l:'Planejado para este mês (R$)',t:'n',v:c.planejado},{k:'pago',l:'Fatura paga',t:'chk',v:c.pago}],v=>{
     const n={...c,valor:v.valor,planejado:v.planejado,pago:v.pago};if(i>=0)doc.contas[i]=n;else doc.contas.push(n);saveMonth(cur,doc)},null,lista);
 }
 function editLista(campo,i){
@@ -407,12 +494,14 @@ function toast(msg,undo){$('#tmsg').textContent=msg;undoFn=undo||null;$('#tundo'
 $('#tundo').onclick=()=>{$('#toast').hidden=true;const f=undoFn;undoFn=null;f&&f()};
 
 /* ---------- render e eventos ---------- */
-const ro=new ResizeObserver(()=>drawChart());
+const ro=new ResizeObserver(()=>{drawChart();drawSim()});
 function render(){
   for(const b of document.querySelectorAll('.bnav [data-tab]'))b.setAttribute('aria-current',b.dataset.tab===tab);
   if(tab==='ajustes'&&$('#cfgc'))return;
+  if(tab==='sim'&&$('#simres')){simular();return}
   const sx=$('#cards')?.scrollLeft||0;
-  $('#main').innerHTML=tab==='mes'?vMes():tab==='ano'?vAno():vAjustes();
+  $('#main').innerHTML=tab==='mes'?vMes():tab==='ano'?vAno():tab==='sim'?vSim():vAjustes();
+  if(tab==='sim')bindSim();
   if($('#cards')){$('#cards').scrollLeft=sx;dotsUpd();$('#cards').addEventListener('scroll',dotsUpd,{passive:true})}
   if(tab==='ano'){const s=$('#chart');if(s){ro.disconnect();ro.observe(s);drawChart()}}
   if(tab==='ajustes')bindAjustes();
