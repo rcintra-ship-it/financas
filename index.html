@@ -409,7 +409,7 @@ function bindSim(){
 /* ---------- tela: ajustes ---------- */
 const cfgRow=(c,i)=>`<div class="cfg"><div><label>Cartão</label><input class="in cn" value="${esc(c.nome)}"></div><div><label>Planejado</label><input class="in cl" inputmode="decimal" value="${esc(fmtIn(c.limite))}"></div><div><label>Fecha dia</label><input class="in cf" inputmode="numeric" value="${esc(c.fecha??'')}"></div><button class="del" data-rm aria-label="Remover cartão">✕</button></div>`;
 function vAjustes(){
-  return `<div class="head"><h1>Ajustes</h1></div>
+  return `<div class="head"><h1>Ajustes</h1><p style="margin:4px 0 0;color:var(--mute);font-size:13px">Versão 4 · com simulador</p></div>
   <div class="sec"><h2>Cartões</h2></div><div class="box"><div id="cfgc">${cfg.cartoes.map(cfgRow).join('')}</div><div class="row"><button class="lnk" id="addcard">+ Adicionar cartão</button></div></div>
   <p style="font-size:13px;color:var(--mute);margin:8px 4px 0">Planejado é o teto que você quer para a fatura. Fecha dia é o fechamento: compras a partir desse dia vão para a fatura seguinte. Deixe vazio se não souber.</p>
   <div class="sec"><h2>Categorias</h2></div><div class="box" style="padding:12px 16px"><label class="f" for="cats" style="margin-top:0">Separe por vírgula</label><textarea class="in" id="cats">${esc(cfg.categorias.join(', '))}</textarea></div>

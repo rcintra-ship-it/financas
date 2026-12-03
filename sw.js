@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para funcionar sem internet.
-const VERSAO = 'financas-v3';
+const VERSAO = 'financas-v4';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   // Páginas do app: tenta a rede (para pegar atualizações) e cai no cache sem internet.
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request.url, { cache: 'no-cache' })
         .then(r => { const copia = r.clone(); caches.open(VERSAO).then(c => c.put(e.request, copia)); return r; })
         .catch(() => caches.match(e.request).then(r => r || caches.match('index.html')))
     );
